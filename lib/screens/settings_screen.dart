@@ -1,5 +1,4 @@
 // Ayarlar ekranı: koyu tema, sıcaklık birimi ve uygulama hakkında bilgi.
-// İçeriği sonraki commit'lerde eklenecek.
 import 'package:material_ui/material_ui.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -18,6 +17,50 @@ class SettingsScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(appBar: AppBar(title: const Text('Ayarlar')));
+    return Scaffold(
+      appBar: AppBar(title: const Text('Ayarlar')),
+      body: ListView(
+        children: [
+          SwitchListTile(
+            secondary: const Icon(Icons.dark_mode),
+            title: const Text('Koyu tema'),
+            value: isDarkMode,
+            onChanged: onDarkModeChanged, // Tema main.dart'ta değişir
+          ),
+          ListTile(
+            leading: const Icon(Icons.thermostat),
+            title: const Text('Sıcaklık birimi'),
+            trailing: SegmentedButton<bool>(
+              showSelectedIcon: false,
+              segments: const [
+                ButtonSegment(value: false, label: Text('°C')),
+                ButtonSegment(value: true, label: Text('°F')),
+              ],
+              // SegmentedButton seçimi Set olarak ister; tek eleman vardır
+              selected: {useFahrenheit},
+              onSelectionChanged: (selection) => onUnitChanged(selection.first),
+            ),
+          ),
+          ListTile(
+            leading: const Icon(Icons.info_outline),
+            title: const Text('Hakkında'),
+            subtitle: const Text('Gezi Defteri – Gezginler'),
+            onTap: () {
+              showAboutDialog(
+                context: context,
+                applicationName: 'Gezi Defteri',
+                applicationVersion: '1.0.0 (Aşama 1)',
+                children: const [
+                  Text(
+                    'Ülke rehberi, başkent hava durumu ve kişisel gezi '
+                    'listesi. Bu sürümde sahte veriler kullanılır.',
+                  ),
+                ],
+              );
+            },
+          ),
+        ],
+      ),
+    );
   }
 }
