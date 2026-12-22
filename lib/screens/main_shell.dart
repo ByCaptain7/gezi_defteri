@@ -1,4 +1,9 @@
+
+// Ana iskelet: Alttaki NavigationBar menüsünü ve 4 sekme arasındaki geçişleri yönetir.
+
+
 // Ana iskelet: alt menüyü (NavigationBar) ve seçili sekmeyi yönetir.
+
 import 'package:material_ui/material_ui.dart';
 
 import '../data/mock_data.dart';
