@@ -1,7 +1,6 @@
 
 // Ayarlar ekranı: koyu tema, sıcaklık birimi ve uygulama hakkında bilgi kısmı.
 
-// Ayarlar ekranı: koyu tema, sıcaklık birimi ve uygulama hakkında bilgi.
 
 import 'package:material_ui/material_ui.dart';
 
