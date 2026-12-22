@@ -1,7 +1,4 @@
-
 // Not formu: Gezi için not ve planlanan tarih girilir.
-
-// Not formu: gezi için not ve planlanan tarih girilir.
 
 import 'package:material_ui/material_ui.dart';
 
@@ -59,6 +56,13 @@ class _NoteFormScreenState extends State<NoteFormScreen> {
     }
   }
 
+  void clearDate() {
+    // Seçilen planlanan tarihi temizler
+    setState(() {
+      plannedDate = null;
+    });
+  }
+
   void save() {
     // Not boşsa hata gösterilir ve ekran kapanmaz
     if (formKey.currentState!.validate()) {
@@ -82,8 +86,10 @@ class _NoteFormScreenState extends State<NoteFormScreen> {
               TextFormField(
                 controller: noteController,
                 maxLines: 4,
+                maxLength: 300,
                 decoration: const InputDecoration(
                   labelText: 'Notunuz',
+                  hintText: 'Örn: Gezilecek yerler, yemek önerileri...',
                   border: OutlineInputBorder(),
                 ),
                 validator: (value) {
@@ -103,6 +109,14 @@ class _NoteFormScreenState extends State<NoteFormScreen> {
                       : 'Tarih: ${formatDate(plannedDate!)}',
                 ),
               ),
+              if (plannedDate != null) ...[
+                const SizedBox(height: 8),
+                TextButton.icon(
+                  onPressed: clearDate,
+                  icon: const Icon(Icons.clear),
+                  label: const Text('Tarihi temizle'),
+                ),
+              ],
               const SizedBox(height: 16),
               FilledButton(onPressed: save, child: const Text('Kaydet')),
             ],
