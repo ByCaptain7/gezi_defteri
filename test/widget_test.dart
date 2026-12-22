@@ -1,30 +1,29 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
+// Ekran ve ekran geçişi testleri.
 import 'package:flutter_test/flutter_test.dart';
+import 'package:gezi_defteri/main.dart';
 import 'package:material_ui/material_ui.dart';
 
-import 'package:gezi_defteri/main.dart';
+// Alt menüdeki sekmeye dokunur.
+Future<void> openTab(WidgetTester tester, String label) async {
+  await tester.tap(
+    find.descendant(of: find.byType(NavigationBar), matching: find.text(label)),
+  );
+  await tester.pumpAndSettle();
+}
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Alt menüde 4 sekme vardır ve hepsi açılır', (tester) async {
+    // Küçük ekranda da taşma olmamalı
+    tester.view.physicalSize = const Size(320, 568);
+    tester.view.devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    await tester.pumpWidget(const GeziDefteriApp());
+    expect(find.byType(NavigationDestination), findsNWidgets(4));
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    for (final label in ['Ara', 'Gezi Listem', 'Ayarlar', 'Ülkeler']) {
+      await openTab(tester, label);
+      expect(tester.takeException(), isNull);
+    }
   });
 }
