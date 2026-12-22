@@ -1,4 +1,8 @@
+
 // Boş durum: Liste boşken veya sonuç bulunamayınca ikon ve mesaj gösterir.
+
+// Boş durum: liste boşken veya sonuç bulunamayınca ikon ve mesaj gösterir.
+
 import 'package:material_ui/material_ui.dart';
 
 class EmptyState extends StatelessWidget {

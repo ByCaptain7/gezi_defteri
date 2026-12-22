@@ -1,4 +1,8 @@
+
 // Gezi Listem ekranı: eklenen ülkeler, "gidildi" işareti, not ve silme işlemi gösterir.
+
+// Gezi Listem ekranı: eklenen ülkeler, "gidildi" işareti, not ve silme.
+
 import 'package:material_ui/material_ui.dart';
 
 import '../models/trip_item.dart';
