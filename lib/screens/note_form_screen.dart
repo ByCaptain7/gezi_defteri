@@ -1,4 +1,4 @@
-// Not formu: gezi için not ve planlanan tarih girilir.
+// Not formu: Gezi için not ve planlanan tarih girilir.
 import 'package:material_ui/material_ui.dart';
 
 import '../models/trip_item.dart';

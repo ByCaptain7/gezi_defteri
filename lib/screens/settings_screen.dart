@@ -1,4 +1,4 @@
-// Ayarlar ekranı: koyu tema, sıcaklık birimi ve uygulama hakkında bilgi.
+// Ayarlar ekranı: koyu tema, sıcaklık birimi ve uygulama hakkında bilgi kısmı.
 import 'package:material_ui/material_ui.dart';
 
 class SettingsScreen extends StatelessWidget {
