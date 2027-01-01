@@ -1,25 +1,17 @@
-
 // Ayarlar ekranı: koyu tema, sıcaklık birimi ve uygulama hakkında bilgi kısmı.
-
-
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
+
+import '../providers/settings_provider.dart';
 
 class SettingsScreen extends StatelessWidget {
-  const SettingsScreen({
-    super.key,
-    required this.isDarkMode,
-    required this.useFahrenheit,
-    required this.onDarkModeChanged,
-    required this.onUnitChanged,
-  });
-
-  final bool isDarkMode;
-  final bool useFahrenheit;
-  final void Function(bool value) onDarkModeChanged;
-  final void Function(bool value) onUnitChanged;
+  const SettingsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
+    // watch: ayar değişince anahtar ve butonlar güncellenir
+    final settings = context.watch<SettingsProvider>();
+
     return Scaffold(
       appBar: AppBar(title: const Text('Ayarlar')),
       body: ListView(
@@ -27,8 +19,8 @@ class SettingsScreen extends StatelessWidget {
           SwitchListTile(
             secondary: const Icon(Icons.dark_mode),
             title: const Text('Koyu tema'),
-            value: isDarkMode,
-            onChanged: onDarkModeChanged, // Tema main.dart'ta değişir
+            value: settings.isDarkMode,
+            onChanged: settings.setDarkMode,
           ),
           ListTile(
             leading: const Icon(Icons.thermostat),
@@ -40,8 +32,9 @@ class SettingsScreen extends StatelessWidget {
                 ButtonSegment(value: true, label: Text('°F')),
               ],
               // SegmentedButton seçimi Set olarak ister; tek eleman vardır
-              selected: {useFahrenheit},
-              onSelectionChanged: (selection) => onUnitChanged(selection.first),
+              selected: {settings.useFahrenheit},
+              onSelectionChanged: (selection) =>
+                  settings.setUseFahrenheit(selection.first),
             ),
           ),
           ListTile(

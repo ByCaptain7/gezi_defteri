@@ -1,75 +1,38 @@
-// Uygulamanın başlangıcı: MaterialApp, tema ve uygulama durumu.
+// Uygulamanın başlangıcı: Provider kayıtları, MaterialApp ve tema.
 //
-// Durum yaklaşımı: Gezi listesi, koyu tema ve sıcaklık birimi en üstteki
-// GeziDefteriApp içinde tutulur. Ekranlara parametre olarak gönderilir,
-// ekranlar da değişiklikleri callback fonksiyonlarıyla buraya bildirir.
-// Kalıcı kayıt yoktur; sonraki aşamada Provider + SQLite'a geçilecek.
+// Durum yaklaşımı: Gezi listesi TripProvider'da, ayarlar SettingsProvider'da,
+// ülke listesi CountriesProvider'da tutulur. Ekranlar bunlara context ile ulaşır.
+// Kalıcı kayıt yoktur; sonraki aşamada SQLite eklenecek.
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
-import 'models/country.dart';
-import 'models/trip_item.dart';
+import 'providers/countries_provider.dart';
+import 'providers/settings_provider.dart';
+import 'providers/trip_provider.dart';
 import 'screens/main_shell.dart';
 
 void main() {
-  runApp(const GeziDefteriApp());
+  runApp(
+    // Provider'lar en üstte olunca tüm ekranlar erişebilir
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(create: (_) => TripProvider()),
+        ChangeNotifierProvider(create: (_) => SettingsProvider()),
+        ChangeNotifierProvider(create: (_) => CountriesProvider()),
+      ],
+      child: const GeziDefteriApp(),
+    ),
+  );
 }
 
-class GeziDefteriApp extends StatefulWidget {
+class GeziDefteriApp extends StatelessWidget {
   const GeziDefteriApp({super.key});
 
   @override
-  State<GeziDefteriApp> createState() => _GeziDefteriAppState();
-}
-
-class _GeziDefteriAppState extends State<GeziDefteriApp> {
-  final List<TripItem> tripList = [];
-  bool isDarkMode = false;
-  bool useFahrenheit = false;
-
-  // Ülke listede yoksa ekler, varsa çıkarır.
-  void toggleTrip(Country country) {
-    setState(() {
-      if (tripList.any((item) => item.country.code == country.code)) {
-        tripList.removeWhere((item) => item.country.code == country.code);
-      } else {
-        tripList.add(TripItem(country: country));
-      }
-    });
-  }
-
-  void removeTrip(TripItem item) {
-    setState(() {
-      tripList.remove(item);
-    });
-  }
-
-  void changeVisited(TripItem item, bool visited) {
-    setState(() {
-      item.visited = visited;
-    });
-  }
-
-  void saveNote(TripItem item, String note, DateTime? plannedDate) {
-    setState(() {
-      item.note = note;
-      item.plannedDate = plannedDate;
-    });
-  }
-
-  void changeDarkMode(bool value) {
-    setState(() {
-      isDarkMode = value;
-    });
-  }
-
-  void changeUnit(bool value) {
-    setState(() {
-      useFahrenheit = value;
-    });
-  }
-
-  @override
   Widget build(BuildContext context) {
+    // watch: ayar değişince MaterialApp yeniden çizilir
+    final settings = context.watch<SettingsProvider>();
+
     return MaterialApp(
       title: 'Gezi Defteri',
       debugShowCheckedModeBanner: false,
@@ -89,18 +52,8 @@ class _GeziDefteriAppState extends State<GeziDefteriApp> {
           brightness: Brightness.dark,
         ),
       ),
-      themeMode: isDarkMode ? ThemeMode.dark : ThemeMode.light,
-      home: MainShell(
-        tripList: tripList,
-        isDarkMode: isDarkMode,
-        useFahrenheit: useFahrenheit,
-        onToggleTrip: toggleTrip,
-        onRemoveTrip: removeTrip,
-        onVisitedChanged: changeVisited,
-        onNoteSaved: saveNote,
-        onDarkModeChanged: changeDarkMode,
-        onUnitChanged: changeUnit,
-      ),
+      themeMode: settings.isDarkMode ? ThemeMode.dark : ThemeMode.light,
+      home: const MainShell(),
     );
   }
 }
