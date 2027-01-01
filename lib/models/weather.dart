@@ -63,5 +63,5 @@ class DailyForecast {
   final String day;
   final int temperature; // °C, günün en yüksek sıcaklığı
   final IconData icon;
-  final int? minTemperature; // °C, günün en düşüğü; sahte verilerde yok (null)
+  final int? minTemperature; // °C, günün en düşüğü; bilinmiyorsa null
 }
