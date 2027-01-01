@@ -6,12 +6,10 @@ import '../models/weather.dart';
 class WeatherCard extends StatelessWidget {
   const WeatherCard({
     super.key,
-    required this.city,
     required this.weather,
     required this.useFahrenheit,
   });
 
-  final String city;
   final Weather weather;
   final bool useFahrenheit;
 
@@ -32,7 +30,8 @@ class WeatherCard extends StatelessWidget {
         padding: const EdgeInsets.all(16),
         child: Column(
           children: [
-            Text('$city Hava Durumu', style: textTheme.titleMedium),
+            // Koordinat ülkenin merkezidir, başkentin değil
+            Text('Ülkenin hava durumu', style: textTheme.titleMedium),
             const SizedBox(height: 12),
             Icon(weather.icon, size: 48),
             Text(

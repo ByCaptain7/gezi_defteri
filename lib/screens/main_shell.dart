@@ -1,7 +1,6 @@
 // Ana iskelet: Alttaki NavigationBar menüsünü ve 4 sekme arasındaki geçişleri yönetir.
 import 'package:material_ui/material_ui.dart';
 
-import '../data/mock_data.dart';
 import '../models/country.dart';
 import 'country_detail_screen.dart';
 import 'home_screen.dart';
@@ -24,10 +23,7 @@ class _MainShellState extends State<MainShell> {
     Navigator.push(
       context,
       MaterialPageRoute(
-        builder: (context) => CountryDetailScreen(
-          country: country,
-          weather: mockWeather[country.code], // Veri yoksa null gider
-        ),
+        builder: (context) => CountryDetailScreen(country: country),
       ),
     );
   }
@@ -36,7 +32,7 @@ class _MainShellState extends State<MainShell> {
   Widget build(BuildContext context) {
     // Sıra, alt menüdeki sekmelerin sırasıyla aynı olmalı
     final screens = [
-      HomeScreen(countries: mockCountries, onCountryTap: openCountryDetail),
+      HomeScreen(onCountryTap: openCountryDetail), // Veri Provider'dan gelir
       SearchScreen(onCountryTap: openCountryDetail), // Veri Provider'dan gelir
       const TripListScreen(), // Verisini Provider'dan alır
       const SettingsScreen(),

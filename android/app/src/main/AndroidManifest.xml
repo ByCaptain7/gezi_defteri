@@ -1,4 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Release derlemesinde API istekleri için internet izni -->
+    <uses-permission android:name="android.permission.INTERNET"/>
     <application
         android:label="gezi_defteri"
         android:name="${applicationName}"

@@ -45,11 +45,11 @@ class SettingsScreen extends StatelessWidget {
               showAboutDialog(
                 context: context,
                 applicationName: 'Gezi Defteri',
-                applicationVersion: '1.0.0 (Aşama 1)',
+                applicationVersion: '1.0.0 (Aşama 2)',
                 children: const [
                   Text(
-                    'Ülke rehberi, başkent hava durumu ve kişisel gezi '
-                    'listesi. Bu sürümde sahte veriler kullanılır.',
+                    'Ülke rehberi, hava durumu ve kişisel gezi listesi. '
+                    'Veriler countries.dev ve Open-Meteo\'dan alınır.',
                   ),
                 ],
               );
