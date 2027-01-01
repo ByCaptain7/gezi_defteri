@@ -36,7 +36,7 @@ class _MainShellState extends State<MainShell> {
   Widget build(BuildContext context) {
     // Sıra, alt menüdeki sekmelerin sırasıyla aynı olmalı
     final screens = [
-      HomeScreen(countries: mockCountries, onCountryTap: openCountryDetail),
+      HomeScreen(onCountryTap: openCountryDetail), // Veri Provider'dan gelir
       SearchScreen(onCountryTap: openCountryDetail), // Veri Provider'dan gelir
       const TripListScreen(), // Verisini Provider'dan alır
       const SettingsScreen(),
