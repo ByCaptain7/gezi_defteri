@@ -1,16 +1,9 @@
 // Not formu: Gezi için not ve planlanan tarih girilir.
-
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../models/trip_item.dart';
-
-// Formdan Gezi Listem ekranına geri dönen bilgiler.
-class NoteResult {
-  const NoteResult({required this.note, required this.plannedDate});
-
-  final String note;
-  final DateTime? plannedDate;
-}
+import '../providers/trip_provider.dart';
 
 class NoteFormScreen extends StatefulWidget {
   const NoteFormScreen({super.key, required this.item});
@@ -66,10 +59,13 @@ class _NoteFormScreenState extends State<NoteFormScreen> {
   void save() {
     // Not boşsa hata gösterilir ve ekran kapanmaz
     if (formKey.currentState!.validate()) {
-      Navigator.pop(
-        context,
-        NoteResult(note: noteController.text.trim(), plannedDate: plannedDate),
+      // Notu doğrudan provider'a kaydet
+      context.read<TripProvider>().saveNote(
+        widget.item,
+        noteController.text.trim(),
+        plannedDate,
       );
+      Navigator.pop(context);
     }
   }
 

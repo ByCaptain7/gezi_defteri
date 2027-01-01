@@ -1,38 +1,21 @@
-
 // Gezi Listem ekranı: eklenen ülkeler, "gidildi" işareti, not ve silme işlemi gösterir.
-
-
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../models/trip_item.dart';
+import '../providers/trip_provider.dart';
 import '../widgets/empty_state.dart';
 import 'note_form_screen.dart';
 
 class TripListScreen extends StatelessWidget {
-  const TripListScreen({
-    super.key,
-    required this.tripList,
-    required this.onRemoveTrip,
-    required this.onVisitedChanged,
-    required this.onNoteSaved,
-  });
+  const TripListScreen({super.key});
 
-  final List<TripItem> tripList;
-  final void Function(TripItem item) onRemoveTrip;
-  final void Function(TripItem item, bool visited) onVisitedChanged;
-  final void Function(TripItem item, String note, DateTime? plannedDate)
-  onNoteSaved;
-
-  // Not formunu açar ve formdan dönen sonucu bekler.
-  Future<void> openNoteForm(BuildContext context, TripItem item) async {
-    final result = await Navigator.push<NoteResult>(
+  // Not formunu açar; kaydetme işini form kendisi yapar.
+  void openNoteForm(BuildContext context, TripItem item) {
+    Navigator.push(
       context,
       MaterialPageRoute(builder: (context) => NoteFormScreen(item: item)),
     );
-    // Kaydetmeden geri dönülürse sonuç null olur, bir şey değişmez
-    if (result != null) {
-      onNoteSaved(item, result.note, result.plannedDate);
-    }
   }
 
   // Silmeden önce onay sorar; true dönerse kart silinir.
@@ -58,6 +41,9 @@ class TripListScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // watch: liste değişince ekran yeniden çizilir
+    final tripList = context.watch<TripProvider>().items;
+
     return Scaffold(
       appBar: AppBar(title: const Text('Gezi Listem')),
       body: tripList.isEmpty
@@ -78,6 +64,9 @@ class TripListScreen extends StatelessWidget {
   }
 
   Widget buildTripCard(BuildContext context, TripItem item) {
+    // read: sadece metot çağırmak için, dinlemez
+    final tripProvider = context.read<TripProvider>();
+
     // Sadece girilmiş bilgiler gösterilir
     final details = [
       if (item.note != null) item.note!,
@@ -95,12 +84,12 @@ class TripListScreen extends StatelessWidget {
         child: const Icon(Icons.delete),
       ),
       confirmDismiss: (_) => confirmDelete(context, item),
-      onDismissed: (_) => onRemoveTrip(item),
+      onDismissed: (_) => tripProvider.removeTrip(item),
       child: Card(
         child: CheckboxListTile(
           controlAffinity: ListTileControlAffinity.leading,
           value: item.visited,
-          onChanged: (value) => onVisitedChanged(item, value ?? false),
+          onChanged: (value) => tripProvider.setVisited(item, value ?? false),
           title: Text('${item.country.flag} ${item.country.name}'),
           subtitle: Text(
             [item.visited ? 'Gidildi' : 'Gidilmedi', ...details].join('\n'),

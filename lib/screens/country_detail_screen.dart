@@ -1,43 +1,30 @@
 // Ülke Detay ekranı: ülke bilgileri, hava durumu ve listeye ekleme butonu.
 import 'package:material_ui/material_ui.dart';
+import 'package:provider/provider.dart';
 
 import '../models/country.dart';
 import '../models/weather.dart';
+import '../providers/settings_provider.dart';
+import '../providers/trip_provider.dart';
 import '../widgets/weather_card.dart';
 
-class CountryDetailScreen extends StatefulWidget {
+class CountryDetailScreen extends StatelessWidget {
   const CountryDetailScreen({
     super.key,
     required this.country,
     required this.weather,
-    required this.useFahrenheit,
-    required this.isInTripList,
-    required this.onToggleTrip,
   });
 
   final Country country;
   final Weather weather;
-  final bool useFahrenheit;
-  final bool isInTripList;
-  final VoidCallback onToggleTrip;
 
-  @override
-  State<CountryDetailScreen> createState() => _CountryDetailScreenState();
-}
+  void toggleTrip(BuildContext context) {
+    final tripProvider = context.read<TripProvider>();
+    tripProvider.toggleTrip(country);
 
-class _CountryDetailScreenState extends State<CountryDetailScreen> {
-  // Buton yazısının hemen değişmesi için bu bilgi ekranda da tutulur
-  late bool isInTripList = widget.isInTripList;
-
-  void toggleTrip() {
-    widget.onToggleTrip(); // Asıl liste main.dart'ta güncellenir
-    setState(() {
-      isInTripList = !isInTripList;
-    });
-
-    final message = isInTripList
-        ? '${widget.country.name} gezi listesine eklendi'
-        : '${widget.country.name} gezi listesinden çıkarıldı';
+    final message = tripProvider.isInTrip(country.code)
+        ? '${country.name} gezi listesine eklendi'
+        : '${country.name} gezi listesinden çıkarıldı';
     // Üst üste basılırsa eski mesajın bitmesi beklenmesin
     ScaffoldMessenger.of(context).hideCurrentSnackBar();
     ScaffoldMessenger.of(context)
@@ -46,7 +33,9 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final country = widget.country;
+    // watch: liste veya birim değişince ekran yeniden çizilir
+    final isInTripList = context.watch<TripProvider>().isInTrip(country.code);
+    final useFahrenheit = context.watch<SettingsProvider>().useFahrenheit;
 
     return Scaffold(
       // Geri okunu AppBar kendisi ekler
@@ -91,12 +80,12 @@ class _CountryDetailScreenState extends State<CountryDetailScreen> {
             ),
             WeatherCard(
               city: country.capital,
-              weather: widget.weather,
-              useFahrenheit: widget.useFahrenheit,
+              weather: weather,
+              useFahrenheit: useFahrenheit,
             ),
             const SizedBox(height: 16),
             FilledButton.icon(
-              onPressed: toggleTrip,
+              onPressed: () => toggleTrip(context),
               icon: Icon(isInTripList ? Icons.remove : Icons.add),
               label: Text(
                 isInTripList ? 'Gezi listemden çıkar' : 'Gezi listeme ekle',
