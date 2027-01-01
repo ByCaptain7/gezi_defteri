@@ -1,0 +1,260 @@
+[
+  {
+    "area": 652230,
+    "cioc": "AFG",
+    "flag": "🇦🇫",
+    "maps": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=33,65",
+      "openStreetMaps": "https://www.openstreetmap.org/?mlat=33&mlon=65#map=5/33/65"
+    },
+    "name": "Afghanistan",
+    "flags": {
+      "png": "https://upload.wikimedia.org/wikipedia/commons/thumb/5/5c/Flag_of_the_Taliban.svg/320px-Flag_of_the_Taliban.svg.png",
+      "svg": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Flag_of_the_Taliban.svg"
+    },
+    "latlng": [
+      33,
+      65
+    ],
+    "region": "Asia",
+    "borders": [
+      "IRN",
+      "PAK",
+      "TKM",
+      "UZB",
+      "TJK",
+      "CHN"
+    ],
+    "capital": "Kabul",
+    "demonym": "Afghan",
+    "languages": [
+      {
+        "name": "Pashto",
+        "iso639_1": "ps",
+        "iso639_2": "pus",
+        "nativeName": "پښتو"
+      },
+      {
+        "name": "Uzbek",
+        "iso639_1": "uz",
+        "iso639_2": "uzb",
+        "nativeName": "Oʻzbek"
+      },
+      {
+        "name": "Turkmen",
+        "iso639_1": "tk",
+        "iso639_2": "tuk",
+        "nativeName": "Türkmen"
+      }
+    ],
+    "subregion": "Southern Asia",
+    "timezones": [
+      "UTC+04:30"
+    ],
+    "alpha2Code": "AF",
+    "alpha3Code": "AFG",
+    "currencies": [
+      {
+        "code": "AFN",
+        "name": "Afghan afghani",
+        "symbol": "؋"
+      }
+    ],
+    "nativeName": "افغانستان",
+    "population": 40218234,
+    "independent": true,
+    "numericCode": "004",
+    "altSpellings": [
+      "AF",
+      "Afġānistān"
+    ],
+    "callingCodes": [
+      "93"
+    ],
+    "translations": {
+      "br": "Afghanistan",
+      "de": "Afghanistan",
+      "es": "Afganistán",
+      "fa": "افغانستان",
+      "fr": "Afghanistan",
+      "hr": "Afganistan",
+      "hu": "Afganisztán",
+      "it": "Afghanistan",
+      "ja": "アフガニスタン",
+      "nl": "Afghanistan",
+      "pt": "Afeganistão"
+    },
+    "regionalBlocs": [
+      {
+        "name": "South Asian Association for Regional Cooperation",
+        "acronym": "SAARC"
+      }
+    ],
+    "topLevelDomain": [
+      ".af"
+    ],
+    "populationDensity": 61.66
+  },
+  {
+    "area": 1580,
+    "flag": "🇦🇽",
+    "maps": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=60.116667,19.9",
+      "openStreetMaps": "https://www.openstreetmap.org/?mlat=60.116667&mlon=19.9#map=5/60.116667/19.9"
+    },
+    "name": "Åland Islands",
+    "flags": {
+      "png": "https://flagcdn.com/w320/ax.png",
+      "svg": "https://flagcdn.com/ax.svg"
+    },
+    "latlng": [
+      60.116667,
+      19.9
+    ],
+    "region": "Europe",
+    "capital": "Mariehamn",
+    "demonym": "Ålandish",
+    "languages": [
+      {
+        "name": "Swedish",
+        "iso639_1": "sv",
+        "iso639_2": "swe",
+        "nativeName": "svenska"
+      }
+    ],
+    "subregion": "Northern Europe",
+    "timezones": [
+      "UTC+02:00"
+    ],
+    "alpha2Code": "AX",
+    "alpha3Code": "ALA",
+    "currencies": [
+      {
+        "code": "EUR",
+        "name": "Euro",
+        "symbol": "€"
+      }
+    ],
+    "nativeName": "Åland",
+    "population": 28875,
+    "independent": false,
+    "numericCode": "248",
+    "altSpellings": [
+      "AX",
+      "Aaland",
+      "Aland",
+      "Ahvenanmaa"
+    ],
+    "callingCodes": [
+      "358"
+    ],
+    "translations": {
+      "br": "Åland",
+      "de": "Åland",
+      "es": "Alandia",
+      "fa": "جزایر الند",
+      "fr": "Åland",
+      "hr": "Ålandski otoci",
+      "hu": "Åland-szigetek",
+      "it": "Isole Aland",
+      "ja": "オーランド諸島",
+      "nl": "Ålandeilanden",
+      "pt": "Ilhas de Aland"
+    },
+    "regionalBlocs": [
+      {
+        "name": "European Union",
+        "acronym": "EU"
+      }
+    ],
+    "topLevelDomain": [
+      ".ax"
+    ],
+    "populationDensity": 18.28
+  },
+  {
+    "area": 28748,
+    "cioc": "ALB",
+    "flag": "🇦🇱",
+    "gini": 33.2,
+    "maps": {
+      "googleMaps": "https://www.google.com/maps/search/?api=1&query=41,20",
+      "openStreetMaps": "https://www.openstreetmap.org/?mlat=41&mlon=20#map=5/41/20"
+    },
+    "name": "Albania",
+    "flags": {
+      "png": "https://flagcdn.com/w320/al.png",
+      "svg": "https://flagcdn.com/al.svg"
+    },
+    "latlng": [
+      41,
+      20
+    ],
+    "region": "Europe",
+    "borders": [
+      "MNE",
+      "GRC",
+      "MKD",
+      "UNK"
+    ],
+    "capital": "Tirana",
+    "demonym": "Albanian",
+    "languages": [
+      {
+        "name": "Albanian",
+        "iso639_1": "sq",
+        "iso639_2": "sqi",
+        "nativeName": "Shqip"
+      }
+    ],
+    "subregion": "Southern Europe",
+    "timezones": [
+      "UTC+01:00"
+    ],
+    "alpha2Code": "AL",
+    "alpha3Code": "ALB",
+    "currencies": [
+      {
+        "code": "ALL",
+        "name": "Albanian lek",
+        "symbol": "L"
+      }
+    ],
+    "nativeName": "Shqipëria",
+    "population": 2837743,
+    "independent": true,
+    "numericCode": "008",
+    "altSpellings": [
+      "AL",
+      "Shqipëri",
+      "Shqipëria",
+      "Shqipnia"
+    ],
+    "callingCodes": [
+      "355"
+    ],
+    "translations": {
+      "br": "Albania",
+      "de": "Albanien",
+      "es": "Albania",
+      "fa": "آلبانی",
+      "fr": "Albanie",
+      "hr": "Albanija",
+      "hu": "Albánia",
+      "it": "Albania",
+      "ja": "アルバニア",
+      "nl": "Albanië",
+      "pt": "Albânia"
+    },
+    "regionalBlocs": [
+      {
+        "name": "Central European Free Trade Agreement",
+        "acronym": "CEFTA"
+      }
+    ],
+    "topLevelDomain": [
+      ".al"
+    ],
+    "populationDensity": 98.71
+  }
+]

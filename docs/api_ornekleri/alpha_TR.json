@@ -1,0 +1,60 @@
+{
+  "area": 783562,
+  "cioc": "TUR",
+  "flag": "🇹🇷",
+  "gini": 41.9,
+  "name": "Turkey",
+  "flags": {
+    "png": "https://flagcdn.com/w320/tr.png",
+    "svg": "https://flagcdn.com/tr.svg"
+  },
+  "latlng": [
+    39,
+    35
+  ],
+  "region": "Asia",
+  "borders": [
+    "ARM",
+    "AZE",
+    "BGR",
+    "GEO",
+    "GRC",
+    "IRN",
+    "IRQ",
+    "SYR"
+  ],
+  "capital": "Ankara",
+  "demonym": "Turkish",
+  "languages": [
+    {
+      "name": "Turkish",
+      "iso639_1": "tr",
+      "iso639_2": "tur",
+      "nativeName": "Türkçe"
+    }
+  ],
+  "subregion": "Western Asia",
+  "timezones": [
+    "UTC+03:00"
+  ],
+  "alpha2Code": "TR",
+  "alpha3Code": "TUR",
+  "currencies": [
+    {
+      "code": "TRY",
+      "name": "Turkish lira",
+      "symbol": "₺"
+    }
+  ],
+  "nativeName": "Türkiye",
+  "population": 84339067,
+  "independent": true,
+  "numericCode": "792",
+  "callingCodes": [
+    "90"
+  ],
+  "topLevelDomain": [
+    ".tr"
+  ],
+  "populationDensity": 107.64
+}
