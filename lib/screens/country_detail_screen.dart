@@ -16,7 +16,7 @@ class CountryDetailScreen extends StatelessWidget {
   });
 
   final Country country;
-  final Weather weather;
+  final Weather? weather; // Hava durumu olmayabilir
 
   void toggleTrip(BuildContext context) {
     final tripProvider = context.read<TripProvider>();
@@ -78,11 +78,12 @@ class CountryDetailScreen extends StatelessWidget {
                 ],
               ),
             ),
-            WeatherCard(
-              city: country.capital,
-              weather: weather,
-              useFahrenheit: useFahrenheit,
-            ),
+            if (weather != null) // Hava durumu yoksa kart gösterilmez
+              WeatherCard(
+                city: country.capital,
+                weather: weather!,
+                useFahrenheit: useFahrenheit,
+              ),
             const SizedBox(height: 16),
             FilledButton.icon(
               onPressed: () => toggleTrip(context),

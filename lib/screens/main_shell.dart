@@ -26,7 +26,7 @@ class _MainShellState extends State<MainShell> {
       MaterialPageRoute(
         builder: (context) => CountryDetailScreen(
           country: country,
-          weather: mockWeather[country.code]!,
+          weather: mockWeather[country.code], // Veri yoksa null gider
         ),
       ),
     );
@@ -37,7 +37,7 @@ class _MainShellState extends State<MainShell> {
     // Sıra, alt menüdeki sekmelerin sırasıyla aynı olmalı
     final screens = [
       HomeScreen(countries: mockCountries, onCountryTap: openCountryDetail),
-      SearchScreen(countries: mockCountries, onCountryTap: openCountryDetail),
+      SearchScreen(onCountryTap: openCountryDetail), // Veri Provider'dan gelir
       const TripListScreen(), // Verisini Provider'dan alır
       const SettingsScreen(),
     ];
